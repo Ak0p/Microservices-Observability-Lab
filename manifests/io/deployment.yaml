@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: io
+spec:
+  selector:
+    matchLabels:
+      app: io
+  template:
+    metadata:
+      labels:
+        app: io
+    spec:
+      containers:
+      - name: io
+        image: akvp/goio:2.0
+        resources:
+          limits:
+            memory: "256Mi"
+            cpu: "800m"
+          requests:
+            memory: "128Mi"
+            cpu: "500m"
+        ports:
+        - containerPort: 4000

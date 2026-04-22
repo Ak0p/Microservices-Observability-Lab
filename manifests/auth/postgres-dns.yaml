@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres-auth  # This will be your custom name
+spec:
+  type: ExternalName
+  externalName: postgres-auth-service.default.svc.cluster.local  # Points to your original service
+  ports:
+  - port: 5432

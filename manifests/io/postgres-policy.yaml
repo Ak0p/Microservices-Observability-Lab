@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: postgres-io-policy
+  namespace: default
+spec:
+  podSelector:
+    matchLabels:
+      app: postgres-io  # This selects the postgres pods based on the labels in your postgres-deployment.yaml
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: io # This should match the label of your IO service pods
+      ports:
+        - protocol: TCP
+          port: 5432  # PostgreSQL default port

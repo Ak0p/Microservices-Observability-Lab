@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend  # This will be your custom name
+spec:
+  type: ExternalName
+  externalName: backend-svc.default.svc.cluster.local  # Points to your original service
+  ports:
+  - port: 3000
